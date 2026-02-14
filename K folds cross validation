@@ -1,0 +1,87 @@
+{
+  "nbformat": 4,
+  "nbformat_minor": 0,
+  "metadata": {
+    "colab": {
+      "provenance": [],
+      "authorship_tag": "ABX9TyOmuPmA0iC7w73bnhBvz1nJ",
+      "include_colab_link": true
+    },
+    "kernelspec": {
+      "name": "python3",
+      "display_name": "Python 3"
+    },
+    "language_info": {
+      "name": "python"
+    }
+  },
+  "cells": [
+    {
+      "cell_type": "markdown",
+      "metadata": {
+        "id": "view-in-github",
+        "colab_type": "text"
+      },
+      "source": [
+        "<a href=\"https://colab.research.google.com/github/shravanthi45/-Streamlit-Application-for-Diabetes-Prediction/blob/main/K%20folds%20cross%20validation\" target=\"_parent\"><img src=\"https://colab.research.google.com/assets/colab-badge.svg\" alt=\"Open In Colab\"/></a>"
+      ]
+    },
+    {
+      "cell_type": "code",
+      "execution_count": 1,
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "GTaVlQ940k4x",
+        "outputId": "86db3f94-9d16-4657-d9e5-6e5b243e64bf"
+      },
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "Cross-Validation Results (Accuracy):\n",
+            "  Fold 1: 100.00%\n",
+            "  Fold 2: 100.00%\n",
+            "  Fold 3: 96.67%\n",
+            "  Fold 4: 93.33%\n",
+            "  Fold 5: 96.67%\n",
+            "Mean Accuracy: 97.33%\n"
+          ]
+        }
+      ],
+      "source": [
+        "#importing neccesory libraries,cros_val_score=model performance\n",
+        "#k folds splits data into defined folds SVC is used for Support Vector Classification.\n",
+        "load_iris loads the sample dataset.\n",
+        "from sklearn.model_selection import cross_val_score, KFold\n",
+        "from sklearn.svm import SVC\n",
+        "from sklearn.datasets import load_iris\n",
+        "\n",
+        "#Step 2: Loading the dataset\n",
+        "iris = load_iris()\n",
+        "X, y = iris.data, iris.target\n",
+        "\n",
+        "#Step 3: Creating SVM classifier\n",
+        "#SVC() from scikit-learn is used to build the Support Vector Machine model. Here, we are using a linear kernel, suitable for linearly separable data.\n",
+        "svm_classifier = SVC(kernel='linear')\n",
+        "\n",
+        "#Step 4: Defining the number of folds for cross-validation\n",
+        "#We define 5 folds, meaning the dataset will be split into 5 parts. The model will train on 4 parts and test on 1, repeating this process 5 times for balanced evaluation.\n",
+        "num_folds = 5\n",
+        "kf = KFold(n_splits=num_folds, shuffle=True, random_state=42)\n",
+        "\n",
+        "#Step 5: Performing k-fold cross-validation\n",
+        "#We use cross_val_score() to automatically split data, train and evaluate the model across all folds. It returns the accuracy for each fold\n",
+        "cross_val_results = cross_val_score(svm_classifier, X, y, cv=kf)\n",
+        "\n",
+        "#Step 6: Evaluation metrics\n",
+        "print(\"Cross-Validation Results (Accuracy):\")\n",
+        "for i, result in enumerate(cross_val_results, 1):\n",
+        "    print(f\"  Fold {i}: {result * 100:.2f}%\")\n",
+        "print(f'Mean Accuracy: {cross_val_results.mean()* 100:.2f}%')"
+      ]
+    }
+  ]
+}
